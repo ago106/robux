@@ -1,31 +1,35 @@
 # Roblox Gamepass Tool
 
-Консольная программа для работы с геймпассами на собственных Roblox аккаунтах. Показывает баланс Robux основного аккаунта, создаёт геймпасс в первой найденной игре каждого дополнительного аккаунта и может купить созданные геймпассы с основного аккаунта.
+A command line tool for managing game passes across your own Roblox accounts. It checks the main account's Robux balance, creates a game pass in the first listed game of each secondary account, and can purchase those passes from the main account.
 
-## Установка
+## Setup
 
-Нужен Python 3.9 или новее.
+Python 3.9 or newer is required. Install the dependency:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Скопируйте `.env.example` в `.env` и заполните:
+Copy `.env.example` to `.env` and fill in:
 
-- `MAIN_COOKIE` — `.ROBLOSECURITY` основного аккаунта.
-- `ALT_COOKIES` — cookies дополнительных аккаунтов через запятую.
-- `GAMEPASS_NAME` — название геймпасса.
-- `GAMEPASS_DESCRIPTION` — описание, можно оставить пустым.
-- `GAMEPASS_COST` — цена в Robux, целое положительное число.
+| Variable | Meaning |
+| --- | --- |
+| `MAIN_COOKIE` | `.ROBLOSECURITY` cookie of the main account |
+| `ALT_COOKIES` | Comma separated cookies of secondary accounts |
+| `GAMEPASS_NAME` | Name for created game passes |
+| `GAMEPASS_DESCRIPTION` | Optional description |
+| `GAMEPASS_COST` | Positive integer price in Robux |
+
+Run the tool:
 
 ```bash
 python main.py
 ```
 
-## Как работает
+## How it works
 
-В меню доступны проверка баланса, создание геймпассов и покупка. Для создания программа берёт первую игру из списка игр дополнительного аккаунта, создаёт геймпасс и выставляет цену. ID созданных геймпассов сохраняются в `passes.txt`. Для покупки требуется ввести `BUY`; программа проверяет цену и продавца перед запросом покупки. Купленные ID удаляются из списка.
+The menu offers balance lookup, game pass creation, and purchase. Created pass IDs are stored in `passes.txt`. Before buying, the program asks you to type `BUY` and checks the listed price and seller information. Purchased IDs are removed from the pending list.
 
-`.env`, прежний `config.json`, `passes.txt` и логи исключены из Git. Программа не записывает пароли и cookies в результаты. Не публикуйте реальные cookies: они дают доступ к аккаунтам. Старый формат `passes.txt` с логинами и ссылками не используется — после перехода создайте геймпассы заново или впишите в файл только ID, по одному в строке.
+The `.env` file, legacy `config.json`, pending pass IDs, and local logs are ignored by Git. Account passwords and cookies are not written to output files. Legacy `passes.txt` entries containing usernames and links are not supported; use one game pass ID per line or create the passes again.
 
-Проект использует HTTP API Roblox. Работа зависит от доступности и текущего поведения этих API; запросы создания и покупки изменяют аккаунты и тратят Robux.
+Creating and purchasing game passes changes Roblox account data and purchasing spends Robux. The tool depends on the current behavior and availability of Roblox HTTP APIs. Live account operations were not part of the repository checks.
