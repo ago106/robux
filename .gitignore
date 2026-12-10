@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+config.json
+passes.txt
+gamepasses_log.txt
+__pycache__/
+*.py[cod]
+.venv/
+venv/
